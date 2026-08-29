@@ -1,6 +1,7 @@
 #include "ofxMeshWarp.h"
 #include "ofTexture.h"
 #include <numeric>
+#include <map>
 
 using namespace ofx::MeshWarp;
 using namespace std;
@@ -185,7 +186,7 @@ void Mesh::solve()
 			assert(ret>0);
 			return make_pair(&mesh_[getIndex(x,y)],ret);
 		};
-		map<MeshPoint*,int> around{
+		std::map<MeshPoint*,int> around{
 			getDistanceToNode(x,y, -1,-1),
 			getDistanceToNode(x,y, -1, 0),
 			getDistanceToNode(x,y, -1, 1),
